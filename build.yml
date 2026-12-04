@@ -1,0 +1,27 @@
+name: build
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build unzip
+
+      - name: Download NDK r30
+        run: |
+          curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+          unzip -q ndk.zip -d $HOME
+          echo "ANDROID_NDK_HOME=$HOME/android-ndk-r30" >> $GITHUB_ENV
+
+      - name: Build
+        run: cmake --workflow --preset android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libarcinf
+          path: build/libarcinf.so
