@@ -34,6 +34,5 @@ extern "C" __attribute__((visibility("default"))) jint JNICALL JNI_OnLoad(JavaVM
 #endif
 #endif
 
-    return JNI_VERSION
-      _1_6;
+    return JNI_VERSION_1_6;
 }
